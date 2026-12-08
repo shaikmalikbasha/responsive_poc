@@ -5,7 +5,7 @@ import 'package:responsive_poc/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(const NavigationBarPlayground());
+    await tester.pumpWidget(const ManagementApp());
 
     expect(find.text('0'), findsOneWidget);
     expect(find.text('1'), findsNothing);
