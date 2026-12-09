@@ -29,6 +29,10 @@ GoRouter appRouter(Ref ref) {
             ),
         ],
       ),
+      GoRoute(
+        path: '/profile',
+        builder: (context, state) => const _ProfilePlaceholderView(),
+      ),
     ],
   );
 }
@@ -41,7 +45,9 @@ class _PlaceholderDestinationView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final windowClass = Breakpoints.windowClassOf(context).name;
+    final windowClass = Breakpoints.of(context).name;
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return Center(
       child: ConstrainedBox(
@@ -63,30 +69,29 @@ class _PlaceholderDestinationView extends StatelessWidget {
               const SizedBox(height: 24),
               Text(
                 destination.label,
-                style: Theme.of(context).textTheme.headlineMedium
-                    ?.copyWith(fontWeight: FontWeight.bold),
+                style: textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 12),
-              Text(
-                'Route: ${destination.path}',
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
+              Text('Route: ${destination.path}', style: textTheme.bodyLarge),
               const SizedBox(height: 24),
               Card(
+                color: colorScheme.surfaceContainerLow,
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
-                      const Text(
+                      Text(
                         'Device & Window Info',
-                        style: TextStyle(
+                        style: textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
-                          fontSize: 18,
                         ),
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        'Width: ${width.toStringAsFixed(0)} px ($windowClass)',
+                        'Width: ${width.toStringAsFixed(0)} dp ($windowClass)',
+                        style: textTheme.bodyMedium,
                       ),
                     ],
                   ),
@@ -96,6 +101,20 @@ class _PlaceholderDestinationView extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ProfilePlaceholderView extends StatelessWidget {
+  const _ProfilePlaceholderView();
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Profile')),
+      body: Center(child: Text('Profile View', style: textTheme.headlineSmall)),
     );
   }
 }

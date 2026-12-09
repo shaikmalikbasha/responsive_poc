@@ -16,6 +16,14 @@ class NavDestination {
   final Color color;
 }
 
+class NavBarLink {
+  const NavBarLink({required this.label, required this.route, this.icon});
+
+  final String label;
+  final String route;
+  final IconData? icon;
+}
+
 const primaryDestinations = <NavDestination>[
   NavDestination(
     path: '/home',
@@ -51,5 +59,23 @@ const primaryDestinations = <NavDestination>[
     icon: Icons.person_outline,
     selectedIcon: Icons.person,
     color: Colors.orange,
+  ),
+];
+
+const List<NavBarLink> topNavbarLinks = [
+  NavBarLink(
+    label: 'Reports',
+    route: '/reports',
+    icon: Icons.bar_chart_rounded,
+  ),
+  NavBarLink(
+    label: 'Settings',
+    route: '/settings',
+    icon: Icons.settings_outlined,
+  ),
+  NavBarLink(
+    label: 'AboutUs',
+    route: '/about-us',
+    icon: Icons.settings_outlined,
   ),
 ];
